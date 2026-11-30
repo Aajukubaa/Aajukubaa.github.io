@@ -1,11 +1,11 @@
 {
-  "fetched_at": "2026-11-23T17:27:39.767955+00:00",
+  "fetched_at": "2026-11-30T18:26:26.275879+00:00",
   "username": "Aajukubaa",
   "stats": {
     "chess_daily": {
       "last": {
         "rating": 1332,
-        "date": 1795076234,
+        "date": 1795815179,
         "rd": 190
       },
       "best": {
@@ -17,14 +17,14 @@
         "win": 21,
         "loss": 9,
         "draw": 1,
-        "time_per_move": 24707,
+        "time_per_move": 25608,
         "timeout_percent": 0
       }
     },
     "chess_rapid": {
       "last": {
         "rating": 1401,
-        "date": 1794935053,
+        "date": 1795964759,
         "rd": 120
       },
       "best": {
@@ -41,7 +41,7 @@
     "chess_bullet": {
       "last": {
         "rating": 1015,
-        "date": 1788867028,
+        "date": 1795539639,
         "rd": 97
       },
       "best": {
@@ -58,7 +58,7 @@
     "chess_blitz": {
       "last": {
         "rating": 1105,
-        "date": 1795027362,
+        "date": 1795965814,
         "rd": 83
       },
       "best": {
