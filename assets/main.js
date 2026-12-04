@@ -158,6 +158,37 @@
     const navTabs = document.querySelectorAll(".nav-tab[data-target]");
     const tabContents = document.querySelectorAll(".tab-content");
     const COMPACT_TABS = new Set(["tab-domains", "tab-projects", "tab-archive"]);
+    const navContainer = document.querySelector(".top-nav-container");
+    const navIndicator = navContainer?.querySelector(".nav-indicator");
+
+    function currentNavTab() {
+        return Array.from(navTabs).find((tab) => tab.classList.contains("active")) || null;
+    }
+
+    // Position the single solid pill under a tab. Both transform and size
+    // animate, so the indicator glides between tabs instead of blinking in.
+    function paintNavIndicator(tab, { instant = false } = {}) {
+        if (!navContainer || !navIndicator || !tab) return;
+        navTabs.forEach((item) => item.classList.toggle("is-nav-hot", item === tab));
+        const navRect = navContainer.getBoundingClientRect();
+        const tabRect = tab.getBoundingClientRect();
+        const x = tabRect.left - navRect.left + navContainer.scrollLeft - navContainer.clientLeft;
+        const y = tabRect.top - navRect.top + navContainer.scrollTop - navContainer.clientTop;
+        if (instant) navIndicator.style.transition = "none";
+        navIndicator.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        navIndicator.style.width = `${tabRect.width}px`;
+        navIndicator.style.height = `${tabRect.height}px`;
+        if (instant) {
+            void navIndicator.offsetWidth;
+            navIndicator.style.transition = "";
+        }
+        navContainer.classList.add("nav-indicator-ready");
+    }
+
+    function syncNavIndicator(options) {
+        const tab = currentNavTab();
+        if (tab) paintNavIndicator(tab, options);
+    }
 
     function showTab(id, { scrollTop = true } = {}) {
         const targetView = document.getElementById(id);
@@ -168,17 +199,50 @@
         tabContents.forEach((tab) => tab.classList.remove("active-view"));
         targetTab.classList.add("active");
         targetView.classList.add("active-view");
+        paintNavIndicator(targetTab);
         document.body.classList.toggle("compact-view", COMPACT_TABS.has(id));
         if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
         return true;
     }
     window.showTab = showTab;
 
+    function focusSearchInput({ select = true } = {}) {
+        showTab("tab-search");
+        const searchInput = document.getElementById("search-input");
+        if (!searchInput) return null;
+        searchInput.focus();
+        if (select) searchInput.select();
+        return searchInput;
+    }
+
     navTabs.forEach((tab) => {
         tab.addEventListener("click", () => {
             hapticTick();
             showTab(tab.getAttribute("data-target"));
         });
+        tab.addEventListener("pointerenter", (event) => {
+            if (event.pointerType === "touch") return;
+            paintNavIndicator(tab);
+        });
+        tab.addEventListener("focus", () => paintNavIndicator(tab));
+    });
+
+    if (navIndicator) {
+        syncNavIndicator({ instant: true });
+        if (document.fonts?.ready) {
+            document.fonts.ready.then(() => syncNavIndicator({ instant: true }));
+        }
+        window.addEventListener("resize", () => syncNavIndicator({ instant: true }));
+        if ("ResizeObserver" in window) {
+            new ResizeObserver(() => syncNavIndicator({ instant: true })).observe(navContainer);
+        }
+    }
+    navContainer?.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "touch") return;
+        syncNavIndicator();
+    });
+    navContainer?.addEventListener("focusout", (event) => {
+        if (!navContainer.contains(event.relatedTarget)) syncNavIndicator();
     });
 
     // ---------- Connect section: filterable infinite carousel ----------
@@ -199,7 +263,6 @@
         return Boolean(
             document.getElementById("detail-view")?.classList.contains("modal-open") ||
             document.getElementById("lightbox")?.classList.contains("lightbox-open") ||
-            document.getElementById("assistant-panel")?.classList.contains("assistant-open") ||
             document.getElementById("shortcuts-modal")?.style.display === "flex"
         );
     }
@@ -454,6 +517,10 @@
         });
     });
 
+    document.querySelectorAll('[data-action="open-shortcuts"]').forEach((el) => {
+        el.addEventListener("click", () => toggleShortcuts(true));
+    });
+
     // The one persistent close button (lives at body level, see index.html.j2)
     // closes whichever overlay is currently open.
     const globalCloseBtn = document.getElementById("global-close-btn");
@@ -469,12 +536,14 @@
     }
 
     document.addEventListener("keydown", (e) => {
+        const activeElement = document.activeElement;
+        const editingText = activeElement?.matches?.("input, textarea, [contenteditable='true']");
+        const lightboxOpen = lightbox && lightbox.classList.contains("lightbox-open");
+        const detail = document.getElementById("detail-view");
+        const modalOpen = document.body.classList.contains("modal-active");
+
         if (e.key === "Escape") {
-            const lightboxOpen = lightbox && lightbox.classList.contains("lightbox-open");
-            const detail = document.getElementById("detail-view");
-            if (window.closeAssistant && window.closeAssistant()) {
-                // handled
-            } else if (lightboxOpen) {
+            if (lightboxOpen) {
                 closeLightbox();
             } else if (window.closeChessBoardFullscreen && window.closeChessBoardFullscreen()) {
                 // handled
@@ -483,29 +552,66 @@
             } else {
                 toggleShortcuts(false);
             }
+            return;
         }
+
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
             e.preventDefault();
-            showTab("tab-search");
-            const searchInput = document.getElementById("search-input");
-            if (searchInput) {
-                searchInput.focus();
-                searchInput.select();
-            }
+            focusSearchInput();
+            return;
         }
-        if (lightbox && lightbox.classList.contains("lightbox-open")) {
+
+        if (lightboxOpen) {
             if (e.key === "ArrowLeft") stepLightbox(-1);
             if (e.key === "ArrowRight") stepLightbox(1);
+            return;
         }
+
+        // Never hijack typing in the search box or AI chat input.
+        if (editingText || e.ctrlKey || e.metaKey || e.altKey) return;
+
         if (e.key === "?") {
             e.preventDefault();
             const modal = document.getElementById("shortcuts-modal");
             toggleShortcuts(modal.style.display !== "flex");
+            return;
         }
-        const activeElement = document.activeElement;
-        const editingText = activeElement?.matches?.("input, textarea, [contenteditable='true']");
-        if (["1", "2", "3", "4", "5"].includes(e.key) &&
-            !document.body.classList.contains("modal-active") && !editingText) {
+
+        if (modalOpen) return;
+
+        const key = e.key.toLowerCase();
+        if (key === "/") {
+            e.preventDefault();
+            focusSearchInput();
+            return;
+        }
+        if (key === "s") {
+            e.preventDefault();
+            focusSearchInput();
+            return;
+        }
+        if (key === "a") {
+            e.preventDefault();
+            const onSearch = document.querySelector('.nav-tab.active[data-target="tab-search"]');
+            if (onSearch) {
+                window.toggleAssistant?.();
+            } else {
+                showTab("tab-search");
+                window.openAssistant?.();
+            }
+            return;
+        }
+        if (key === "c") {
+            e.preventDefault();
+            const searchInput = focusSearchInput({ select: false });
+            if (searchInput) {
+                searchInput.value = "";
+                searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+            }
+            return;
+        }
+        if (["1", "2", "3", "4", "5"].includes(e.key)) {
+            e.preventDefault();
             const index = parseInt(e.key, 10) - 1;
             if (navTabs[index]) navTabs[index].click();
         }

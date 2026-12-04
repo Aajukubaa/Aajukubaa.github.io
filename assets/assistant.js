@@ -3,14 +3,13 @@
 
     const dataElement = document.getElementById("assistant-data");
     const assistant = dataElement ? JSON.parse(dataElement.textContent) : {};
-    const launcher = document.getElementById("assistant-launcher");
     const panel = document.getElementById("assistant-panel");
     const closeButton = document.getElementById("assistant-close");
+    const toggleButton = document.getElementById("assistant-toggle");
     const messages = document.getElementById("assistant-messages");
     const form = document.getElementById("assistant-form");
     const input = document.getElementById("assistant-input");
     const suggestionGroup = document.querySelector(".assistant-suggestions");
-    const searchAssistantButton = document.getElementById("search-assistant-cta");
 
     function scrollMessagesToBottom() {
         if (messages) messages.scrollTop = messages.scrollHeight;
@@ -48,30 +47,41 @@
         return true;
     }
 
-    function openAssistant() {
-        if (!panel) return false;
-        panel.classList.add("assistant-open");
-        panel.setAttribute("aria-hidden", "false");
-        document.body.classList.add("assistant-open");
-        window.setTimeout(() => input?.focus(), 100);
+    function setCollapsed(collapsed, { focus = false } = {}) {
+        if (!panel) return;
+        panel.classList.toggle("assistant-collapsed", collapsed);
+        panel.setAttribute("aria-hidden", collapsed ? "true" : "false");
+        document.body.classList.toggle("search-ai-collapsed", collapsed);
+        toggleButton?.setAttribute("aria-pressed", collapsed ? "false" : "true");
+        if (!collapsed && focus) {
+            window.setTimeout(() => input?.focus(), 80);
+        }
+    }
+
+    function openAssistant({ focus = true } = {}) {
+        setCollapsed(false, { focus });
         return true;
     }
 
     function closeAssistant() {
-        if (!panel?.classList.contains("assistant-open")) return false;
-        panel.classList.remove("assistant-open");
-        panel.setAttribute("aria-hidden", "true");
-        document.body.classList.remove("assistant-open");
-        window.requestAnimationFrame(() => launcher?.focus());
+        if (!panel || panel.classList.contains("assistant-collapsed")) return false;
+        setCollapsed(true);
         return true;
+    }
+
+    function toggleAssistant() {
+        if (!panel) return false;
+        const willCollapse = !panel.classList.contains("assistant-collapsed");
+        setCollapsed(willCollapse, { focus: !willCollapse });
+        return !willCollapse;
     }
 
     window.openAssistant = openAssistant;
     window.closeAssistant = closeAssistant;
+    window.toggleAssistant = toggleAssistant;
 
-    launcher?.addEventListener("click", openAssistant);
     closeButton?.addEventListener("click", closeAssistant);
-    searchAssistantButton?.addEventListener("click", () => window.openAssistant());
+    toggleButton?.addEventListener("click", toggleAssistant);
 
     form?.addEventListener("submit", (event) => {
         event.preventDefault();

@@ -41,7 +41,7 @@ NAV_TABS = [
 
 SEARCH = {
     "title": "Search",
-    "subtitle": "Find anything across Kabir's chess, basketball, coding and music pages.",
+    "subtitle": "Search every page, or ask the AI assistant about Kabir's chess, basketball, coding and violin.",
     "placeholder": "Search the site…",
     "clear_label": "Clear search",
     "suggestions": ["Suzuki", "Mediterranean Cup", "Python", "1.e4", "FIDE", "Strings Ensemble"],
@@ -51,9 +51,9 @@ SEARCH = {
     "status_results_one": "{count} result for “{query}”",
     "status_results_many": "{count} results for “{query}”",
     "status_no_results": "No results for “{query}”. Try a suggestion.",
-    "keyboard_hint": "Use ↑/↓ to move through results · Enter to open",
-    "assistant_prompt": "Can't find it? Ask the AI assistant (coming soon)",
-    "assistant_button": "Ask AI",
+    "keyboard_hint": "↑/↓ results · Enter opens · / focuses search · A toggles AI chat · C clears · ? shortcuts",
+    "ai_toggle": "AI Chat",
+    "shortcuts_button": "Shortcuts",
 }
 
 ASSISTANT = {
@@ -70,7 +70,7 @@ ASSISTANT = {
     "input_placeholder": "Ask a question about Kabir…",
     "disclaimer": "Preview only · no AI is connected yet",
     "launcher_label": "Ask AI",
-    "close_label": "Close assistant",
+    "close_label": "Hide AI chat",
     "send_label": "Send",
     "input_label": "Ask a question about Kabir",
     "suggestions_label": "Suggested questions",

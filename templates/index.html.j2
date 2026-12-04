@@ -34,39 +34,12 @@
          visibility via body.modal-active sidesteps that entirely. -->
     <button id="global-close-btn" class="close-btn" data-action="close-detail" aria-label="Close Modal">✕</button>
 
-    <nav class="top-nav-container">
+    <nav class="top-nav-container" aria-label="Primary">
+        <span class="nav-indicator" aria-hidden="true"></span>
         {% for tab in nav_tabs %}
         <button class="nav-tab{% if loop.first %} active{% endif %}" data-target="{{ tab.id }}"><span class="nav-icon">{{ tab.icon|safe }}</span><span class="nav-label">{{ tab.label }}</span></button>
         {% endfor %}
     </nav>
-
-    <button id="assistant-launcher" class="assistant-launcher" type="button" aria-label="{{ assistant.launcher_label }}" title="{{ assistant.launcher_label }}">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
-        <span class="assistant-launcher-label">{{ assistant.launcher_label }}</span>
-    </button>
-    <section id="assistant-panel" class="assistant-panel" role="dialog" aria-modal="false" aria-labelledby="assistant-title" aria-hidden="true">
-        <header class="assistant-header">
-            <div class="assistant-avatar">{{ assistant.avatar }}</div>
-            <div class="assistant-heading">
-                <h2 id="assistant-title">{{ assistant.title }}</h2>
-                <span class="assistant-status">{{ assistant.status }}</span>
-            </div>
-            <button type="button" id="assistant-close" class="assistant-close" aria-label="{{ assistant.close_label }}">×</button>
-        </header>
-        <div id="assistant-messages" class="assistant-messages" aria-live="polite">
-            <div class="assistant-message assistant-message-assistant">{{ assistant.greeting }}</div>
-        </div>
-        <div class="assistant-suggestions" role="group" aria-label="{{ assistant.suggestions_label }}">
-            {% for suggestion in assistant.suggestions %}
-            <button type="button" class="assistant-suggestion" data-assistant-suggestion="{{ suggestion }}">{{ suggestion }}</button>
-            {% endfor %}
-        </div>
-        <form id="assistant-form" class="assistant-form">
-            <input id="assistant-input" type="text" aria-label="{{ assistant.input_label }}" placeholder="{{ assistant.input_placeholder }}" autocomplete="off">
-            <button type="submit" class="assistant-send" aria-label="{{ assistant.send_label }}">{{ assistant.send_label }}</button>
-        </form>
-        <p class="assistant-disclaimer">{{ assistant.disclaimer }}</p>
-    </section>
 
     <div id="tab-overview" class="tab-content active-view">
         <main class="hero-container">
@@ -165,17 +138,28 @@
             <div class="highlight-grid">
                 {% for proj in highlight_projects %}
                 <div class="highlight-card" id="{{ proj.category }}" tabindex="0" role="button" aria-label="View {{ proj.title }} Details" data-category="{{ proj.category }}">
-                    <div>
-                        <span class="card-pill">{{ proj.pill }}</span>
+                    {% if proj.image %}
+                    <div class="highlight-card-media media-placeholder"><img{% if proj.image.id %} id="{{ proj.image.id }}"{% endif %} src="{{ proj.image.src }}" alt="{{ proj.image.alt }}" loading="lazy"></div>
+                    {% else %}
+                    <div class="highlight-card-media media-placeholder media-placeholder-empty">
+                        <span class="media-placeholder-initial" aria-hidden="true">{{ proj.title[0] }}</span>
+                        <span class="media-placeholder-label">Preview coming soon</span>
+                    </div>
+                    {% endif %}
+                    <div class="highlight-card-body">
+                        <div class="highlight-card-meta">
+                            <span class="card-pill">{{ proj.pill }}</span>
+                            <span class="highlight-card-index" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
+                        </div>
                         <h3>{{ proj.title }}</h3>
                         <p>{{ proj.desc }}</p>
-                        <div class="card-action-default">{{ proj.cta }} <span>→</span></div>
+                        <div class="highlight-card-footer">
+                            <div class="card-action-default">
+                                <span>{{ proj.cta }}</span>
+                                <span class="highlight-card-arrow" aria-hidden="true">→</span>
+                            </div>
+                        </div>
                     </div>
-                    {% if proj.image %}
-                    <div class="media-placeholder"><img{% if proj.image.id %} id="{{ proj.image.id }}"{% endif %} src="{{ proj.image.src }}" alt="{{ proj.image.alt }}" loading="lazy"></div>
-                    {% else %}
-                    <div class="media-placeholder">Photo coming soon</div>
-                    {% endif %}
                 </div>
                 {% endfor %}
             </div>
@@ -215,26 +199,61 @@
             data-status-results-many="{{ search.status_results_many }}"
             data-status-no-results="{{ search.status_no_results }}">
             <header class="search-page-header">
-                <h1>{{ search.title }}</h1>
-                <p>{{ search.subtitle }}</p>
+                <div class="search-page-heading">
+                    <h1>{{ search.title }}</h1>
+                    <p>{{ search.subtitle }}</p>
+                </div>
+                <div class="search-page-actions">
+                    <button type="button" id="assistant-toggle" class="search-tool-btn" aria-pressed="true" aria-controls="assistant-panel">
+                        <span class="search-tool-btn-icon" aria-hidden="true">✦</span> {{ search.ai_toggle }}
+                    </button>
+                    <button type="button" class="search-tool-btn" data-action="open-shortcuts">
+                        <span class="search-tool-btn-icon" aria-hidden="true">⌨</span> {{ search.shortcuts_button }} <kbd class="kbd">?</kbd>
+                    </button>
+                </div>
             </header>
-            <div class="search-page-input-wrap">
-                <svg class="search-page-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-                <input id="search-input" type="search" aria-label="{{ search.title }}" placeholder="{{ search.placeholder }}" autocomplete="off" spellcheck="false">
-                <button id="search-clear" class="search-clear" type="button" aria-label="{{ search.clear_label }}" hidden><span aria-hidden="true">✕</span></button>
+
+            <div class="search-workspace">
+                <section class="search-tool-panel" aria-label="Site search">
+                    <div class="search-page-input-wrap">
+                        <svg class="search-page-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                        <input id="search-input" type="search" aria-label="{{ search.title }}" placeholder="{{ search.placeholder }}" autocomplete="off" spellcheck="false">
+                        <button id="search-clear" class="search-clear" type="button" aria-label="{{ search.clear_label }}" hidden><span aria-hidden="true">✕</span></button>
+                    </div>
+                    <p id="search-status" aria-live="polite">{{ search.status_empty }}</p>
+                    <div id="search-suggestions" class="search-suggestions" role="group" aria-label="{{ search.suggestions_label }}">
+                        {% for suggestion in search.suggestions %}
+                        <button type="button" class="search-suggestion" data-search-suggestion="{{ suggestion }}">{{ suggestion }}</button>
+                        {% endfor %}
+                    </div>
+                    <div id="search-results" class="search-result-groups"></div>
+                    <p class="search-keyboard-hint">{{ search.keyboard_hint }}</p>
+                </section>
+
+                <section id="assistant-panel" class="assistant-panel search-assistant-panel" role="region" aria-labelledby="assistant-title">
+                    <header class="assistant-header">
+                        <div class="assistant-avatar">{{ assistant.avatar }}</div>
+                        <div class="assistant-heading">
+                            <h2 id="assistant-title">{{ assistant.title }}</h2>
+                            <span class="assistant-status">{{ assistant.status }}</span>
+                        </div>
+                        <button type="button" id="assistant-close" class="assistant-close" aria-label="{{ assistant.close_label }}" title="{{ assistant.close_label }}">−</button>
+                    </header>
+                    <div id="assistant-messages" class="assistant-messages" aria-live="polite">
+                        <div class="assistant-message assistant-message-assistant">{{ assistant.greeting }}</div>
+                    </div>
+                    <div class="assistant-suggestions" role="group" aria-label="{{ assistant.suggestions_label }}">
+                        {% for suggestion in assistant.suggestions %}
+                        <button type="button" class="assistant-suggestion" data-assistant-suggestion="{{ suggestion }}">{{ suggestion }}</button>
+                        {% endfor %}
+                    </div>
+                    <form id="assistant-form" class="assistant-form">
+                        <input id="assistant-input" type="text" aria-label="{{ assistant.input_label }}" placeholder="{{ assistant.input_placeholder }}" autocomplete="off">
+                        <button type="submit" class="assistant-send" aria-label="{{ assistant.send_label }}">{{ assistant.send_label }}</button>
+                    </form>
+                    <p class="assistant-disclaimer">{{ assistant.disclaimer }}</p>
+                </section>
             </div>
-            <p id="search-status" aria-live="polite">{{ search.status_empty }}</p>
-            <div id="search-suggestions" class="search-suggestions" role="group" aria-label="{{ search.suggestions_label }}">
-                {% for suggestion in search.suggestions %}
-                <button type="button" class="search-suggestion" data-search-suggestion="{{ suggestion }}">{{ suggestion }}</button>
-                {% endfor %}
-            </div>
-            <div id="search-results" class="search-result-groups"></div>
-            <p class="search-keyboard-hint">{{ search.keyboard_hint }}</p>
-            <aside class="search-assistant-card">
-                <p>{{ search.assistant_prompt }}</p>
-                <button type="button" id="search-assistant-cta" class="interactive-btn">{{ search.assistant_button }}</button>
-            </aside>
         </main>
     </div>
 
@@ -254,16 +273,45 @@
         </div>
     </div>
 
-    <div id="shortcuts-modal" data-action="close-shortcuts" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.9); z-index:100000; justify-content:center; align-items:center;">
-        <div class="shortcuts-box" style="background:#141416; border:2px solid #2e2e34; border-radius:24px; padding:40px; max-width:500px; width:90%;">
-            <h3 style="color:#fff; margin-top:0; font-size:1.5rem;">Keyboard Shortcuts</h3>
-            <div class="shortcut-row" style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:2px solid #222226; font-size:0.95rem;"><span>Switch to Overview</span><span><kbd class="kbd">1</kbd></span></div>
-            <div class="shortcut-row" style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:2px solid #222226; font-size:0.95rem;"><span>Switch to Domains</span><span><kbd class="kbd">2</kbd></span></div>
-            <div class="shortcut-row" style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:2px solid #222226; font-size:0.95rem;"><span>Switch to Projects</span><span><kbd class="kbd">3</kbd></span></div>
-            <div class="shortcut-row" style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:2px solid #222226; font-size:0.95rem;"><span>Switch to Archive</span><span><kbd class="kbd">4</kbd></span></div>
-            <div class="shortcut-row" style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:2px solid #222226; font-size:0.95rem;"><span>Search</span><span><kbd class="kbd">5</kbd> <kbd class="kbd">Ctrl</kbd> <kbd class="kbd">K</kbd></span></div>
-            <div class="shortcut-row" style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:2px solid #222226; font-size:0.95rem;"><span>Close Modal / Overlay</span><span><kbd class="kbd">Esc</kbd></span></div>
-            <button class="interactive-btn" style="width:100%; margin-top:20px;" data-action="close-shortcuts">Got It</button>
+    <div id="shortcuts-modal" class="shortcuts-modal" data-action="close-shortcuts" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+        <div class="shortcuts-box">
+            <header class="shortcuts-header">
+                <div>
+                    <span class="card-pill">Quick keys</span>
+                    <h3 id="shortcuts-title">Keyboard Shortcuts</h3>
+                </div>
+                <button type="button" class="shortcuts-close" data-action="close-shortcuts" aria-label="Close shortcuts">✕</button>
+            </header>
+
+            <div class="shortcuts-groups">
+                <section class="shortcuts-group">
+                    <h4>Navigation</h4>
+                    <div class="shortcut-row"><span>Overview</span><span><kbd class="kbd">1</kbd></span></div>
+                    <div class="shortcut-row"><span>Domains</span><span><kbd class="kbd">2</kbd></span></div>
+                    <div class="shortcut-row"><span>Projects</span><span><kbd class="kbd">3</kbd></span></div>
+                    <div class="shortcut-row"><span>Archive</span><span><kbd class="kbd">4</kbd></span></div>
+                    <div class="shortcut-row"><span>Search / focus</span><span><kbd class="kbd">5</kbd> <kbd class="kbd">S</kbd></span></div>
+                </section>
+
+                <section class="shortcuts-group">
+                    <h4>Search</h4>
+                    <div class="shortcut-row"><span>Focus search</span><span><kbd class="kbd">/</kbd> <kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span></div>
+                    <div class="shortcut-row"><span>Clear search</span><span><kbd class="kbd">C</kbd></span></div>
+                    <div class="shortcut-row"><span>Move through results</span><span><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd></span></div>
+                    <div class="shortcut-row"><span>Open result</span><span><kbd class="kbd">Enter</kbd></span></div>
+                </section>
+
+                <section class="shortcuts-group">
+                    <h4>AI &amp; overlays</h4>
+                    <div class="shortcut-row"><span>Toggle AI chat</span><span><kbd class="kbd">A</kbd></span></div>
+                    <div class="shortcut-row"><span>Show shortcuts</span><span><kbd class="kbd">?</kbd></span></div>
+                    <div class="shortcut-row"><span>Close modal / overlay</span><span><kbd class="kbd">Esc</kbd></span></div>
+                    <div class="shortcut-row"><span>Open focused card</span><span><kbd class="kbd">Enter</kbd> <kbd class="kbd">Space</kbd></span></div>
+                    <div class="shortcut-row"><span>Browse connect cards</span><span><kbd class="kbd">←</kbd> <kbd class="kbd">→</kbd></span></div>
+                </section>
+            </div>
+
+            <button class="interactive-btn shortcuts-got-it" data-action="close-shortcuts">Got It</button>
         </div>
     </div>
 
