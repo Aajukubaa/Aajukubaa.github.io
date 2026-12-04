@@ -129,7 +129,7 @@
     </div>
 
     <div id="tab-domains" class="tab-content">
-        <section class="section-container" style="padding-top: 40px;">
+        <section class="section-container">
             <h2 class="section-header-title"><span class="kabir-cursive">Kabir</span>'s Domain</h2>
             <p class="section-subtitle">Hover over any card to expand quick specs or click to inspect full details.</p>
 
@@ -158,7 +158,7 @@
     </div>
 
     <div id="tab-projects" class="tab-content">
-        <section class="section-container" style="padding-top: 40px;">
+        <section class="section-container">
             <h2 class="section-header-title">Highlight Projects</h2>
             <p class="section-subtitle">A deep dive into recent tournaments, leadership roles, and technical builds.</p>
 
@@ -169,7 +169,7 @@
                         <span class="card-pill">{{ proj.pill }}</span>
                         <h3>{{ proj.title }}</h3>
                         <p>{{ proj.desc }}</p>
-                        <div style="margin-top: 20px;" class="card-action-default">{{ proj.cta }} <span>→</span></div>
+                        <div class="card-action-default">{{ proj.cta }} <span>→</span></div>
                     </div>
                     {% if proj.image %}
                     <div class="media-placeholder"><img{% if proj.image.id %} id="{{ proj.image.id }}"{% endif %} src="{{ proj.image.src }}" alt="{{ proj.image.alt }}" loading="lazy"></div>
@@ -183,24 +183,24 @@
     </div>
 
     <div id="tab-archive" class="tab-content">
-        <section class="section-container" style="padding-top: 40px;">
+        <section class="section-container">
             <h2 class="section-header-title">Creative Archive</h2>
             <p class="section-subtitle">Development scripts, presentation slide decks, and design portfolios.</p>
 
             <div class="tiles-grid">
                 {% for item in creative_archive %}
                 <div class="standard-card" id="{{ item.category }}" tabindex="0" role="button" aria-label="View {{ item.title }}" data-category="{{ item.category }}">
-                    <span class="card-pill">{{ item.pill }}</span>
-                    <div>
+                    <div class="archive-card-copy">
+                        <span class="card-pill">{{ item.pill }}</span>
                         <h3>{{ item.title }}</h3>
-                        {% if item.image %}
-                        <div class="media-placeholder"><img src="{{ item.image.src }}" alt="{{ item.image.alt }}" loading="lazy"></div>
-                        {% else %}
-                        <div class="media-placeholder">Photo coming soon</div>
-                        {% endif %}
-                        <p style="color:#86868b; font-size:0.9rem; margin:0;">{{ item.desc }}</p>
+                        <p class="archive-desc">{{ item.desc }}</p>
+                        <div class="card-action-default">{{ item.cta }} <span>→</span></div>
                     </div>
-                    <div style="margin-top: 15px;" class="card-action-default">{{ item.cta }} <span>→</span></div>
+                    {% if item.image %}
+                    <div class="media-placeholder"><img src="{{ item.image.src }}" alt="{{ item.image.alt }}" loading="lazy"></div>
+                    {% else %}
+                    <div class="media-placeholder">Photo coming soon</div>
+                    {% endif %}
                 </div>
                 {% endfor %}
             </div>

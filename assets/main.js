@@ -157,6 +157,7 @@
     // sharing the .nav-tab look is a page-switching tab.
     const navTabs = document.querySelectorAll(".nav-tab[data-target]");
     const tabContents = document.querySelectorAll(".tab-content");
+    const COMPACT_TABS = new Set(["tab-domains", "tab-projects", "tab-archive"]);
 
     function showTab(id, { scrollTop = true } = {}) {
         const targetView = document.getElementById(id);
@@ -167,6 +168,7 @@
         tabContents.forEach((tab) => tab.classList.remove("active-view"));
         targetTab.classList.add("active");
         targetView.classList.add("active-view");
+        document.body.classList.toggle("compact-view", COMPACT_TABS.has(id));
         if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
         return true;
     }
