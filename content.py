@@ -104,20 +104,20 @@ CONNECT_LINKS = [
      "url": "https://github.com/aajukubaa", "category": "coding"},
     {"icon": "⚡", "name": "Replit", "desc": "Live Python code execution",
      "url": "https://replit.com/@Aajukubaa", "category": "coding"},
-    # Music/Sports category
-    {"icon": "▶️", "name": "YouTube", "desc": "Video edits & athletic highlights",
-     "url": "https://www.youtube.com/@Aajukubaa", "category": "music-sports"},
     # Socials category
+    {"icon": "▶️", "name": "YouTube", "desc": "Video edits & athletic highlights",
+     "url": "https://www.youtube.com/@Aajukubaa", "category": "socials"},
     {"icon": "✍️", "name": "Medium", "desc": "Articles and analytical logs",
      "url": "https://aajukubaa.medium.com/", "category": "socials"},
-    {"icon": "🦉", "name": "Duolingo", "desc": "Daily streak & language stats",
-     "url": "https://www.duolingo.com/profile/Aajukubaa", "category": "socials"},
-    {"icon": "🏷️", "name": "Vinted", "desc": "Curated style storefront",
-     "url": "https://www.vinted.co.uk/member/284456392", "category": "socials"},
-    {"icon": "🏺", "name": "Pottery by RG", "desc": "Handmade ceramic works",
-     "url": "https://www.etsy.com/uk/shop/PotterybyRG", "category": "socials"},
     {"icon": "✉️", "name": "Gmail", "desc": "kabirbhuchar@gmail.com",
      "url": "mailto:kabirbhuchar@gmail.com", "category": "socials"},
+    # Other category
+    {"icon": "🦉", "name": "Duolingo", "desc": "Daily streak & language stats",
+     "url": "https://www.duolingo.com/profile/Aajukubaa", "category": "other"},
+    {"icon": "🏷️", "name": "Vinted", "desc": "Curated style storefront",
+     "url": "https://www.vinted.co.uk/member/284456392", "category": "other"},
+    {"icon": "🏺", "name": "Pottery by RG", "desc": "Handmade ceramic works",
+     "url": "https://www.etsy.com/uk/shop/PotterybyRG", "category": "other"},
 ]
 
 # Order + display labels for the connect-section category filter tabs.
@@ -126,8 +126,8 @@ CONNECT_CATEGORY_ORDER = [
     ("all", "All"),
     ("chess", "Chess"),
     ("coding", "Coding/Tech"),
-    ("music-sports", "Music/Sports"),
     ("socials", "Socials"),
+    ("other", "Other"),
 ]
 
 # "category" ties a card to its full-screen detail view in CATEGORIES below.
@@ -167,6 +167,12 @@ HIGHLIGHT_PROJECTS = [
      "desc": "Representing the school team with top-board performance, securing "
              "the Best Player award, and competing in external circuits.",
      "cta": "View Match Analysis",
+     "image": None},
+    {"category": "proj_pottery", "pill": "Client Web Development",
+     "title": "Pottery by RG",
+     "desc": "Starting a website for my mother's handmade ceramics business — "
+             "a dedicated online home for her work and her customers.",
+     "cta": "View Project Details",
      "image": None},
 ]
 
@@ -813,6 +819,31 @@ CATEGORIES = {
                         <h4>Representing My School</h4>
                         <p>This tournament was my first time playing competitive chess as part of a school team rather than as an individual. That changed the whole feel of the event — every result I got affected the team score, not just my own, so there was a different kind of pressure on each board. I played on one of the top boards for my school across the whole event, facing opponents from several other schools over multiple rounds.</p>
                         <p>Out of everyone on my team, I finished with the most individual wins. It was a genuinely tight event — we didn't come away with first place, but we also didn't finish last, landing solidly in the middle of the standings. Looking back, that result felt fair: there were rounds where our preparation clearly paid off, and others where the opponents across the board were simply sharper on the day. Being the top scorer on my own team, in an event where every individual result fed into a bigger team outcome, is one of the results from this period I'm proudest of.</p>
+                    </div>
+                """,
+    },
+    "proj_pottery": {
+        "title": "POTTERY BY RG",
+        "badge": "CLIENT WEBSITE",
+        "bento": [
+        bento.tile('full', '\n                        <h4>Project</h4>\n                        <h2>Pottery by RG</h2>\n                        <p style="margin-top:auto;">A dedicated website for my mother\'s handmade ceramics business.</p>\n                    '),
+        bento.tile('wide', '\n                        <h4>Role</h4>\n                        <p style="color:#fff; font-weight:600; font-size:1.1rem; margin-top:10px;">Design & Build</p>\n                    '),
+        bento.tile('wide', '\n                        <h4>Status</h4>\n                        <p style="color:#fff; font-weight:600; font-size:1.1rem; margin-top:10px;">In Development</p>\n                    '),
+    ],
+        "content": """
+                    <div class="content-block">
+                        <p class="lead-paragraph">I've started building a website for my mother's business, Pottery by RG, to give her handmade ceramics a dedicated home online.</p>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>What I'm Building</h4>
+                        <p>The site is a place to showcase her work and make it easier for customers to find and get in touch about her pottery. It's still in development, so it will keep changing as the content and design come together.</p>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Visit the Live Site</h4>
+                        <p>The work in progress is live now — you can take a look here.</p>
+                        <p><a class="card-action-btn" href="https://aajukubaa.github.io/Pottery-by-RG/#home" target="_blank" rel="noopener">Visit Pottery by RG →</a></p>
                     </div>
                 """,
     },
