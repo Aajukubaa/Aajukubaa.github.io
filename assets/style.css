@@ -409,71 +409,77 @@ body.modal-active {
         grid-template-rows: repeat(2, minmax(0, 1fr));
         gap: 14px;
     }
-    body.compact-view #tab-projects.active-view .highlight-grid,
-    body.compact-view #tab-archive.active-view .tiles-grid {
+    body.compact-view #tab-projects.active-view .highlight-grid {
         grid-template-rows: repeat(2, minmax(0, 1fr));
         gap: 14px;
     }
-
-    body.compact-view .pro-card { padding: 20px 22px; border-radius: 22px; }
-    body.compact-view .pro-card h3 { font-size: 1.55rem; margin: 10px 0 6px 0; }
-    body.compact-view .pro-card .media-placeholder {
-        height: 90px;
-        margin: 8px 0 0 0;
-        transition: height 0.3s ease, opacity 0.25s ease, margin 0.3s ease;
+    /* Archive uses two rows: three cards on top, two centred underneath.
+       A 6-column track keeps every card the same width (2 tracks each)
+       while the bottom pair is offset by one track on either side. */
+    body.compact-view #tab-archive.active-view .tiles-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        align-content: stretch;
+        gap: 12px;
+        margin-top: 0;
     }
-    body.compact-view .pro-card:hover .media-placeholder,
-    body.compact-view .pro-card:focus-visible .media-placeholder {
-        height: 0;
+    body.compact-view #tab-archive .standard-card {
+        grid-column: span 2;
         min-height: 0;
-        margin: 0;
-        opacity: 0;
-        border-width: 0;
     }
-    body.compact-view .pro-card:hover .card-preview,
-    body.compact-view .pro-card:focus-visible .card-preview { max-height: 120px; margin-top: 10px; }
-    body.compact-view .card-preview p { font-size: 0.85rem; margin-bottom: 10px; }
+    body.compact-view #tab-archive .standard-card:nth-child(4) { grid-column: 2 / span 2; }
+    body.compact-view #tab-archive .standard-card:nth-child(5) { grid-column: 4 / span 2; }
 
-    body.compact-view #tab-projects .highlight-card {
+    body.compact-view .pro-card,
+    body.compact-view .standard-card,
+    body.compact-view .highlight-card {
         padding: 16px 18px;
         gap: 12px;
         border-radius: 24px;
     }
-    body.compact-view #tab-projects .highlight-card .highlight-card-media {
+    body.compact-view .face-media.media-placeholder {
         flex: 1 1 auto;
         height: auto;
         min-height: 0;
         max-height: none;
     }
-    body.compact-view #tab-projects .highlight-card h3 {
+    body.compact-view .face-body h3 {
         font-size: 1.35rem;
         line-height: 1.15;
         margin: 8px 0 5px;
     }
-    body.compact-view #tab-projects .highlight-card p {
+    body.compact-view .face-body p {
         font-size: 0.86rem;
         line-height: 1.4;
     }
-    body.compact-view #tab-projects .highlight-card .card-pill { font-size: 0.64rem; padding: 4px 10px; }
-    body.compact-view #tab-projects .highlight-card .card-action-default { font-size: 0.8rem; }
-    body.compact-view #tab-projects .highlight-card-footer { margin-top: 11px; padding-top: 10px; }
+    body.compact-view .face-meta .card-pill { font-size: 0.64rem; padding: 4px 10px; }
+    body.compact-view .face-footer .card-action-default { font-size: 0.8rem; }
+    body.compact-view .face-footer { margin-top: 11px; padding-top: 10px; }
 
     @media (max-height: 800px) {
-        body.compact-view #tab-projects .highlight-card { padding: 12px 14px; gap: 9px; }
-        body.compact-view #tab-projects .highlight-card h3 { font-size: 1.18rem; margin: 6px 0 4px; }
-        body.compact-view #tab-projects .highlight-card p { font-size: 0.78rem; line-height: 1.35; }
-        body.compact-view #tab-projects .highlight-card .card-pill { font-size: 0.58rem; padding: 3px 8px; }
-        body.compact-view #tab-projects .highlight-card .card-action-default { font-size: 0.74rem; }
-        body.compact-view #tab-projects .highlight-card-footer { margin-top: 8px; padding-top: 8px; }
-        body.compact-view #tab-projects .highlight-card-arrow { width: 24px; height: 24px; font-size: 0.78rem; }
-        body.compact-view #tab-projects .highlight-card .media-placeholder-initial { font-size: 1.8rem; }
-        body.compact-view #tab-projects .highlight-card .media-placeholder-label { font-size: 0.56rem; }
+        body.compact-view .pro-card,
+        body.compact-view .standard-card,
+        body.compact-view .highlight-card { padding: 12px 14px; gap: 9px; }
+        body.compact-view .face-body h3 { font-size: 1.18rem; margin: 6px 0 4px; }
+        body.compact-view .face-body p { font-size: 0.78rem; line-height: 1.35; }
+        body.compact-view .face-meta .card-pill { font-size: 0.58rem; padding: 3px 8px; }
+        body.compact-view .face-footer .card-action-default { font-size: 0.74rem; }
+        body.compact-view .face-footer { margin-top: 8px; padding-top: 8px; }
+        body.compact-view .face-arrow { width: 24px; height: 24px; font-size: 0.78rem; }
+        body.compact-view .face-initial { font-size: 1.8rem; }
+        body.compact-view .face-label { font-size: 0.56rem; }
     }
 
-    body.compact-view #tab-archive .standard-card { padding: 16px 24px; border-radius: 22px; }
-    body.compact-view #tab-archive .standard-card h3 { font-size: 1.7rem; }
-    body.compact-view #tab-archive .archive-card-copy { gap: 6px; }
-    body.compact-view #tab-archive .standard-card > .media-placeholder { min-height: 110px; max-height: none; }
+    /* Very short desktop windows: keep the media banner visible instead of
+       letting it collapse into a stray line above the text. */
+    @media (max-height: 720px) {
+        body.compact-view .face-body p { -webkit-line-clamp: 1; }
+        body.compact-view .face-body h3 { margin: 4px 0 3px; }
+        body.compact-view .face-footer { margin-top: 6px; padding-top: 6px; }
+        body.compact-view .face-footer .card-action-default { font-size: 0.7rem; }
+        body.compact-view .face-arrow { width: 22px; height: 22px; font-size: 0.72rem; }
+        body.compact-view .face-label { display: none; }
+    }
 }
 
 .section-header-title {
@@ -499,7 +505,7 @@ body.modal-active {
 .domain-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 350px 350px;
+    grid-template-rows: repeat(2, minmax(0, auto));
     gap: 18px;
     width: 100%;
 }
@@ -512,11 +518,11 @@ body.modal-active {
 .pro-card {
     background: #121215;
     border: 2px solid #28282d;
-    border-radius: 28px;
-    padding: 28px 24px;
+    border-radius: 24px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 14px;
     position: relative;
     overflow: hidden;
     outline: none;
@@ -545,29 +551,6 @@ body.modal-active {
     letter-spacing: -0.02em;
     margin: 18px 0 8px 0;
     color: #ffffff;
-}
-
-.card-preview {
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease, margin-top 0.3s ease;
-    margin-top: 0;
-}
-
-/* Devices with no real hover (phones/tablets) never trigger the
-   :hover reveal below, so the preview text would otherwise never be
-   readable before tapping in. Show it by default there instead. */
-@media (hover: none) {
-    .card-preview { max-height: 220px; opacity: 1; margin-top: 16px; }
-    .pro-card .card-action-default { opacity: 1; }
-}
-
-.card-preview p {
-    color: #a1a1a6;
-    font-size: 1rem;
-    line-height: 1.5;
-    margin: 0 0 16px 0;
 }
 
 .card-action-btn {
@@ -608,24 +591,7 @@ body.modal-active {
     transform: scale(0.975);
 }
 
-.pro-card:hover .card-preview, .pro-card:focus-visible .card-preview,
-.pro-card:focus-within .card-preview {
-    max-height: 180px;
-    opacity: 1;
-    margin-top: 16px;
-}
-
-.pro-card:hover .card-action-default { opacity: 0; }
-
-.pro-card:hover h3, .pro-card:focus-visible h3,
-.pro-card:hover .card-preview p, .pro-card:focus-visible .card-preview p {
-    color: #000000;
-}
 .pro-card:hover .card-pill, .pro-card:focus-visible .card-pill {
-    background: #000000;
-    color: #ffffff;
-}
-.pro-card:hover .card-action-btn, .pro-card:focus-visible .card-action-btn {
     background: #000000;
     color: #ffffff;
 }
@@ -637,20 +603,23 @@ body.modal-active {
 
 .tiles-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
     width: 100%;
+}
+
+@media (max-width: 800px) {
+    .tiles-grid { grid-template-columns: 1fr; }
 }
 
 .standard-card {
     background: #121215;
     border: 2px solid #28282d;
-    border-radius: 28px;
-    padding: 28px 24px;
-    min-height: 280px;
+    border-radius: 24px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 14px;
     position: relative;
     overflow: hidden;
     outline: none;
@@ -659,42 +628,6 @@ body.modal-active {
                 background-color 0.25s ease,
                 border-color 0.25s ease,
                 color 0.25s ease;
-}
-
-/* Archive cards: two long horizontal cards instead of a wrapped tile grid. */
-#tab-archive .standard-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 32px;
-    padding: 24px 28px;
-    min-height: 0;
-}
-#tab-archive .archive-card-copy {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    min-width: 0;
-}
-#tab-archive .archive-card-copy h3 { margin: 2px 0 0 0; }
-#tab-archive .archive-desc {
-    color: #86868b;
-    font-size: 0.95rem;
-    line-height: 1.45;
-    margin: 0;
-}
-#tab-archive .archive-card-copy .card-action-default { margin-top: 6px; }
-#tab-archive .standard-card > .media-placeholder {
-    height: 100%;
-    min-height: 150px;
-    max-height: 220px;
-    margin: 0;
-}
-#tab-archive .standard-card:hover .archive-desc,
-#tab-archive .standard-card:focus-visible .archive-desc { color: #000000; }
-@media (max-width: 800px) {
-    #tab-archive .standard-card { grid-template-columns: 1fr; gap: 16px; }
 }
 
 .tiles-grid:has(.standard-card:hover) .standard-card:not(:hover),
@@ -716,8 +649,6 @@ body.modal-active {
     gap: 18px;
     width: 100%;
 }
-/* Project card face: media banner on top, a structured body beneath it,
-   and a full-width action row anchored to the bottom of the card. */
 .highlight-card {
     background: #121215;
     border: 2px solid #28282d;
@@ -735,23 +666,27 @@ body.modal-active {
                 border-color 0.25s ease,
                 color 0.25s ease;
 }
-.highlight-card .highlight-card-media {
+/* Shared card face used by Domains, Projects and Archive:
+   media banner -> meta row -> title -> description -> footer action. */
+.face-media.media-placeholder {
     flex: 0 0 auto;
     width: 100%;
     height: clamp(150px, 24vw, 200px);
     min-height: 0;
     max-height: none;
     margin: 0;
+    border: 1px solid #26262b;
     border-radius: 18px;
+    background: #0c0c0e;
 }
-.highlight-card .media-placeholder-empty {
+.face-media.media-placeholder-empty {
     flex-direction: column;
     gap: 7px;
     border-style: solid;
     border-color: #242429;
     background: #0f0f12;
 }
-.media-placeholder-initial {
+.face-initial {
     color: #2f2f36;
     font-family: "Syne", sans-serif;
     font-size: clamp(2.2rem, 4vw, 3.6rem);
@@ -759,7 +694,7 @@ body.modal-active {
     line-height: 1;
     transition: color 0.22s ease;
 }
-.media-placeholder-label {
+.face-label {
     color: #5a5a62;
     font-size: 0.66rem;
     font-weight: 700;
@@ -767,12 +702,14 @@ body.modal-active {
     text-transform: uppercase;
     transition: color 0.22s ease;
 }
-.highlight-card:hover .media-placeholder-initial,
-.highlight-card:focus-visible .media-placeholder-initial { color: #7a7a82; }
-.highlight-card:hover .media-placeholder-label,
-.highlight-card:focus-visible .media-placeholder-label { color: #a1a1a6; }
+.pro-card:hover .face-initial, .pro-card:focus-visible .face-initial,
+.standard-card:hover .face-initial, .standard-card:focus-visible .face-initial,
+.highlight-card:hover .face-initial, .highlight-card:focus-visible .face-initial { color: #7a7a82; }
+.pro-card:hover .face-label, .pro-card:focus-visible .face-label,
+.standard-card:hover .face-label, .standard-card:focus-visible .face-label,
+.highlight-card:hover .face-label, .highlight-card:focus-visible .face-label { color: #a1a1a6; }
 
-.highlight-card-body {
+.face-body {
     display: flex;
     flex-direction: column;
     flex: 0 0 auto;
@@ -780,19 +717,19 @@ body.modal-active {
     min-height: 0;
     padding: 0 2px 2px;
 }
-.highlight-card-meta {
+.face-meta {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
 }
-.highlight-card .card-pill {
+.face-meta .card-pill {
     align-self: flex-start;
     padding: 5px 11px;
     font-size: 0.68rem;
     letter-spacing: 0.9px;
 }
-.highlight-card-index {
+.face-index {
     flex: 0 0 auto;
     color: #45454d;
     font-size: 0.68rem;
@@ -801,15 +738,16 @@ body.modal-active {
     font-variant-numeric: tabular-nums;
     transition: color 0.22s ease;
 }
-.highlight-card:hover .highlight-card-index,
-.highlight-card:focus-visible .highlight-card-index { color: #8e8e93; }
-.highlight-card h3 {
+.pro-card:hover .face-index, .pro-card:focus-visible .face-index,
+.standard-card:hover .face-index, .standard-card:focus-visible .face-index,
+.highlight-card:hover .face-index, .highlight-card:focus-visible .face-index { color: #8e8e93; }
+.face-body h3 {
     margin: 10px 0 6px;
     font-size: clamp(1.35rem, 1.9vw, 1.7rem);
     line-height: 1.15;
     letter-spacing: -0.02em;
 }
-.highlight-card p {
+.face-body p {
     display: -webkit-box;
     margin: 0;
     overflow: hidden;
@@ -819,15 +757,16 @@ body.modal-active {
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
 }
-.highlight-card-footer {
+.face-footer {
     margin-top: 14px;
     padding-top: 12px;
     border-top: 1px solid #26262b;
     transition: border-color 0.22s ease;
 }
-.highlight-card:hover .highlight-card-footer,
-.highlight-card:focus-visible .highlight-card-footer { border-top-color: #d1d1d6; }
-.highlight-card .card-action-default {
+.pro-card:hover .face-footer, .pro-card:focus-visible .face-footer,
+.standard-card:hover .face-footer, .standard-card:focus-visible .face-footer,
+.highlight-card:hover .face-footer, .highlight-card:focus-visible .face-footer { border-top-color: #d1d1d6; }
+.face-footer .card-action-default {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -840,7 +779,7 @@ body.modal-active {
     letter-spacing: 0.01em;
     transition: color 0.22s ease;
 }
-.highlight-card-arrow {
+.face-arrow {
     display: grid;
     place-items: center;
     width: 28px;
@@ -853,8 +792,9 @@ body.modal-active {
     line-height: 1;
     transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
 }
-.highlight-card:hover .highlight-card-arrow,
-.highlight-card:focus-visible .highlight-card-arrow {
+.pro-card:hover .face-arrow, .pro-card:focus-visible .face-arrow,
+.standard-card:hover .face-arrow, .standard-card:focus-visible .face-arrow,
+.highlight-card:hover .face-arrow, .highlight-card:focus-visible .face-arrow {
     background: #000000;
     border-color: #000000;
     color: #ffffff;
@@ -874,13 +814,13 @@ body.modal-active {
     transform: scale(1.012);
     z-index: 2;
 }
-.highlight-card h3 { margin: 8px 0 10px 0; }
-.highlight-card p { color: #86868b; line-height: 1.5; margin: 0; }
-
+.pro-card:hover h3, .pro-card:focus-visible h3,
 .standard-card:hover h3, .standard-card:focus-visible h3,
-.standard-card:hover p, .standard-card:focus-visible p,
 .highlight-card:hover h3, .highlight-card:focus-visible h3,
-.highlight-card:hover p, .highlight-card:focus-visible p,
+.pro-card:hover .face-body p, .pro-card:focus-visible .face-body p,
+.standard-card:hover .face-body p, .standard-card:focus-visible .face-body p,
+.highlight-card:hover .face-body p, .highlight-card:focus-visible .face-body p,
+.pro-card:hover .card-action-default, .pro-card:focus-visible .card-action-default,
 .standard-card:hover .card-action-default, .standard-card:focus-visible .card-action-default,
 .highlight-card:hover .card-action-default, .highlight-card:focus-visible .card-action-default {
     color: #000000 !important;

@@ -132,18 +132,22 @@ CONNECT_CATEGORY_ORDER = [
 
 # "category" ties a card to its full-screen detail view in CATEGORIES below.
 DOMAIN_CARDS = [
-    {"category": "chess", "pill": "Strategy", "title": "Chess", "image": None,
+    {"category": "chess", "pill": "Strategy", "title": "Chess",
+     "image": {"id": "chess-image", "src": "chess-photos/20250614_110030.jpg",
+               "alt": "Kabir playing chess"},
      "preview": "1545 FIDE tournament rating specializing in sharp tactical combat "
                 "and aggressive 1.e4 openings."},
     {"category": "basketball", "pill": "Athletics", "title": "Basketball",
-     "image": {"id": "basketball-image", "src": "med-cup-photos/DSC09520.JPG",
-               "alt": "Basketball action"},
+     "image": {"id": "basketball-image", "src": "basketball-media/20260201_115535.jpg",
+               "alt": "Kabir playing basketball"},
      "preview": "6'0\" Forward dominating paint defense, rim protection, "
                 "and high-intensity rebounding."},
     {"category": "coding", "pill": "Engineering", "title": "Coding", "image": None,
      "preview": "Building automated Python backends, web micro-apps, "
                 "and deploying to GitHub Pages."},
-    {"category": "music", "pill": "Performance", "title": "Music", "image": None,
+    {"category": "music", "pill": "Performance", "title": "Music",
+     "image": {"id": "music-image", "src": "violin-photos/IMG_20250403_181316.jpg",
+               "alt": "Kabir playing violin"},
      "preview": "Advanced classical violin performance executing rigorous "
                 "Suzuki Book 3 repertoire."},
 ]
@@ -177,6 +181,21 @@ HIGHLIGHT_PROJECTS = [
 ]
 
 CREATIVE_ARCHIVE = [
+    {"category": "mun", "pill": "Diplomacy", "title": "Model United Nations",
+     "image": None,
+     "desc": "Sri Lanka double delegate in DISEC at Oxford MUN Global Voices 2026 — "
+             "my first full conference, and a position paper that passed.",
+     "cta": "View MUN Record"},
+    {"category": "dofe", "pill": "DofE Bronze", "title": "Duke of Edinburgh",
+     "image": None,
+     "desc": "DofE Bronze award in Grade 9, spanning volunteering, basketball and IT — "
+             "all three sections now underway.",
+     "cta": "View Award Progress"},
+    {"category": "trinity", "pill": "Performance", "title": "Trinity Violin",
+     "image": None,
+     "desc": "Working toward Trinity Grade 3 violin with three prepared pieces, and "
+             "weighing up the Arts Award Silver.",
+     "cta": "View Exam Programme"},
     {"category": "presentations", "pill": "Keynote Decks", "title": "PowerPoint Presentations",
      "image": None,
      "desc": "Dynamic visual slide decks engineered with minimalist layouts.",
@@ -190,12 +209,12 @@ CREATIVE_ARCHIVE = [
 # All 29 Mediterranean Cup photos (the original, uncompressed replacement
 # set — authoritative list as of the images/ folder reorg). Most of the
 # site's photo content lives on the Mediterranean Cup project's own detail
-# page (see CATEGORIES["proj_basketball"] below) — a handful are reused on
-# the Basketball domain card/category too, since that's the same
-# tournament. Everything else (chess, coding, music, presentations,
-# portfolios, projects, proj_website, proj_chess) doesn't have matching
-# photos, so those show an honest "Photo coming soon" box instead of a
-# mismatched basketball shot.
+# page (see CATEGORIES["proj_basketball"] below). The Basketball domain card
+# now uses a personal basketball-media shot instead of a tournament photo,
+# while Chess and Music use their own photo sets. Coding, presentations,
+# portfolios and the remaining project detail pages still show an honest
+# "Photo coming soon" box where no matching image exists; the MUN, DofE and
+# Trinity Archive cards use monogram/text placeholders until media arrives.
 MEDITERRANEAN_CUP_PHOTOS = [
     "DSC09519.JPG", "DSC09520.JPG", "DSC09521.JPG", "DSC09540.JPG", "DSC09542.JPG",
     "DSC09543.JPG", "DSC09545.JPG", "DSC09547.JPG", "DSC09561.JPG", "DSC09585.JPG",
@@ -844,6 +863,145 @@ CATEGORIES = {
                         <h4>Visit the Live Site</h4>
                         <p>The work in progress is live now — you can take a look here.</p>
                         <p><a class="card-action-btn" href="https://aajukubaa.github.io/Pottery-by-RG/#home" target="_blank" rel="noopener">Visit Pottery by RG →</a></p>
+                    </div>
+                """,
+    },
+    "mun": {
+        "title": "MODEL UN",
+        "badge": "DISEC · SRI LANKA",
+        "bento": [
+        bento.tile('full', '\n                        <h4>Delegation</h4>\n                        <h2>Sri Lanka</h2>\n                        <p style="margin-top:auto;">Double delegate in the Disarmament and International Security Committee.</p>\n                    '),
+        bento.tile('wide', '\n                        <h4>Conference</h4>\n                        <p style="color:#fff; font-weight:600; font-size:1.1rem; margin-top:10px;">Oxford MUN Global Voices 2026</p>\n                    '),
+        bento.tile('wide', '\n                        <h4>Scale</h4>\n                        <p style="color:#fff; font-weight:600; font-size:1.1rem; margin-top:10px;">85 delegations · 170 delegates</p>\n                    '),
+    ],
+        "content": """
+                    <div class="content-block">
+                        <p class="lead-paragraph">My first full Model United Nations conference: representing Sri Lanka as a double delegate in the Disarmament and International Security Committee (DISEC) at Oxford MUN Global Voices 2026.</p>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Conference Details</h4>
+                        <ul>
+                            <li><strong>Conference:</strong> Oxford MUN Global Voices 2026</li>
+                            <li><strong>Committee:</strong> Disarmament and International Security Committee (DISEC)</li>
+                            <li><strong>Delegation:</strong> Sri Lanka — double delegate</li>
+                            <li><strong>Scale:</strong> 85 delegations and 170 delegates</li>
+                            <li><strong>Background:</strong> Novice MUN in Grade 8 at school; Grade 9 was my first real conference.</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Committee Topics</h4>
+                        <ul>
+                            <li><strong>Topic A — One Person's Terrorist:</strong> Defining terrorism, and how resistance, sovereignty, organised crime and human rights should shape counter-terrorism frameworks.</li>
+                            <li><strong>Topic B — War by Machine:</strong> Lethal autonomous weapons, and whether to negotiate a binding treaty now or regulate through existing frameworks.</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Debate &amp; Outcome</h4>
+                        <p>We opened by pushing to put Topic B (lethal autonomous weapons) on the agenda with a speech. The motion did not pass, so Topic B was never discussed in committee.</p>
+                        <p>We went on to form a bloc, and the position paper that came out of it was the only one passed. We were signatories rather than primary authors, but we contributed heavily to shaping the paper.</p>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Media</h4>
+                        <p>Photos and the position paper will be added here later.</p>
+                        <div class="photo-grid">
+                            <div class="media-placeholder">Conference photos coming soon</div>
+                            <div class="media-placeholder">Position paper coming soon</div>
+                        </div>
+                    </div>
+                """,
+    },
+    "dofe": {
+        "title": "DUKE OF EDINBURGH",
+        "badge": "DOFE · BRONZE · GRADE 9",
+        "bento": [
+        bento.tile('full', '\n                        <h4>Award</h4>\n                        <h2>Bronze</h2>\n                        <p style="margin-top:auto;">Duke of Edinburgh Bronze Award, started in Grade 9.</p>\n                    '),
+        bento.tile('wide', '\n                        <h4>Sections</h4>\n                        <p style="color:#fff; font-weight:600; font-size:1.1rem; margin-top:10px;">Volunteering · Physical · Skills</p>\n                    '),
+        bento.tile('wide', '\n                        <h4>Timeline</h4>\n                        <p style="color:#fff; font-weight:600; font-size:1.1rem; margin-top:10px;">Nov 2026 → May 2027</p>\n                    '),
+    ],
+        "content": """
+                    <div class="content-block">
+                        <p class="lead-paragraph">Duke of Edinburgh (DofE) Bronze Award — Grade 9, my first year. Skills runs for 6 months, while Volunteering and Physical are 3 months each.</p>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Volunteering Section — 3 Months</h4>
+                        <ul>
+                            <li><strong>Timescale:</strong> 3 months</li>
+                            <li><strong>Start date:</strong> 02 Dec 2026</li>
+                            <li><strong>Earliest completion date:</strong> 02 Mar 2027</li>
+                            <li><strong>Type/category of activity:</strong> Coaching teaching and leadership</li>
+                            <li><strong>Detailed activity chosen:</strong> Outdoor Leadership</li>
+                            <li><strong>Where are you going to do it?</strong> I will be doing this in Spring Grove Care Home, 214 Finchley Rd, London NW3 6DH. Springdene is more than just a care home group, it's a family and a philosophy. Life at Springdene is making friends, discovering new hobbies, and luxuriating in that feeling.</li>
+                            <li><strong>What are your goals? What do you want to achieve?</strong> My goal is to inform the people of the old age home to improve their technological literacy skills.</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Physical Section — 3 Months</h4>
+                        <ul>
+                            <li><strong>Timescale:</strong> 3 months</li>
+                            <li><strong>Start date:</strong> 08 Nov 2026</li>
+                            <li><strong>Earliest completion date:</strong> 08 Feb 2027</li>
+                            <li><strong>Type/category of activity:</strong> Team sports</li>
+                            <li><strong>Detailed activity chosen:</strong> Basketball</li>
+                            <li><strong>Where are you going to do it?</strong> I will be evidencing my Basketball sessions every Sunday between 11:30 - 13:00 in The American School of London, 1 Waerley Place, London, NW8 0NP. When LBA sessions are not on, I will evidence my SIS Basketball on Monday and Thursday between 15:30 PM- 17:30 and 18:00 which happens in .</li>
+                            <li><strong>What are your goals? What do you want to achieve?</strong> My goals are to develop skills, understand the game and put my learning into practice further, while competing. I will focus on skill and concept development, improving key areas of my game including dribbling, passing, shooting, finishing and defence. I will also work on movement, coordination and basketball-specific physical development. Then I will take what I've learned and apply it through challenges, competitions and game-based activities. Finally, I will try to make decisions under pressure and work together as a team when competing.</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Skills Section — 6 Months</h4>
+                        <ul>
+                            <li><strong>Timescale:</strong> 6 months</li>
+                            <li><strong>Start date:</strong> 21 Nov 2026</li>
+                            <li><strong>Earliest completion date:</strong> 21 May 2027</li>
+                            <li><strong>Type/category of activity:</strong> Science and technology</li>
+                            <li><strong>Detailed activity chosen:</strong> Information Technology</li>
+                            <li><strong>Where are you going to do it?</strong> I will be doing this in my room in my house. This is because the weekly sessions happen online, allowing me to conduct them anywhere I would like.</li>
+                            <li><strong>What are your goals? What do you want to achieve?</strong> My goals are to improve my programming skills in various different coding languages. This will be split into three goals: Improve my skills and learn how to code more efficiently. This will help improve my logical thinking and problem-solving skills by around 70%, also enabling me to perform better at school. Learn even more about AI and coding to develop digital skills so I can be successful in the technology-driven job market of the future. Learn the STEM-focused curriculum which Codingal offers. This makes AI and coding a learning aid and it will help me develop a deeper understanding of the subjects that I study at school.</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Current Status</h4>
+                        <p>Volunteering is still tentative — if it does not work out, I will help in a charity shop instead.</p>
+                    </div>
+                """,
+    },
+    "trinity": {
+        "title": "TRINITY VIOLIN",
+        "badge": "GRADE 3 · IN PROGRESS",
+        "bento": [
+        bento.tile('full', '\n                        <h4>Exam</h4>\n                        <h2>Grade 3</h2>\n                        <p style="margin-top:auto;">Trinity classical violin exam, currently in preparation.</p>\n                    '),
+        bento.tile('wide', '\n                        <h4>Programme</h4>\n                        <p style="color:#fff; font-weight:600; font-size:1.1rem; margin-top:10px;">Gavotte in G · Mazurka · A Hatful of Dreams</p>\n                    '),
+        bento.tile('wide', '\n                        <h4>Next</h4>\n                        <p style="color:#fff; font-weight:600; font-size:1.1rem; margin-top:10px;">Trinity Arts Award Silver (considering)</p>\n                    '),
+    ],
+        "content": """
+                    <div class="content-block">
+                        <p class="lead-paragraph">I am currently working toward my Trinity violin Grade 3 exam, with three pieces chosen and prepared.</p>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Exam Programme</h4>
+                        <ul>
+                            <li><strong>Gavotte in G:</strong> Already learnt and memorised while going through Suzuki Book 3.</li>
+                            <li><strong>Mazurka:</strong> Second selected piece.</li>
+                            <li><strong>A Hatful of Dreams:</strong> Third selected piece.</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Progress</h4>
+                        """ + _goal_bar_html(GOALS[2]) + """
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Next Steps</h4>
+                        <p>I am thinking about doing the Trinity Arts Award Silver next — not decided yet.</p>
                     </div>
                 """,
     },

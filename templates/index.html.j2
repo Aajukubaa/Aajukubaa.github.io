@@ -104,23 +104,32 @@
     <div id="tab-domains" class="tab-content">
         <section class="section-container">
             <h2 class="section-header-title"><span class="kabir-cursive">Kabir</span>'s Domain</h2>
-            <p class="section-subtitle">Hover over any card to expand quick specs or click to inspect full details.</p>
+            <p class="section-subtitle">A quick look at each discipline — click any card to inspect the full details.</p>
 
             <div class="domain-grid-wrapper">
                 <div class="domain-grid">
                     {% for card in domain_cards %}
                     <div class="pro-card" id="{{ card.category }}" tabindex="0" role="button" aria-label="Inspect {{ card.title }} Profile" data-category="{{ card.category }}">
-                        <span class="card-pill">{{ card.pill }}</span>
-                        <div>
-                            <h3>{{ card.title }}</h3>
-                            {% if card.image %}
-                            <div class="media-placeholder">
-                                <img id="{{ card.image.id }}" src="{{ card.image.src }}" alt="{{ card.image.alt }}" loading="lazy">
+                        {% if card.image %}
+                        <div class="face-media media-placeholder"><img id="{{ card.image.id }}" src="{{ card.image.src }}" alt="{{ card.image.alt }}" loading="lazy"></div>
+                        {% else %}
+                        <div class="face-media media-placeholder media-placeholder-empty">
+                            <span class="face-initial" aria-hidden="true">{{ card.title[0] }}</span>
+                            <span class="face-label">Preview coming soon</span>
+                        </div>
+                        {% endif %}
+                        <div class="face-body">
+                            <div class="face-meta">
+                                <span class="card-pill">{{ card.pill }}</span>
+                                <span class="face-index" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
                             </div>
-                            {% endif %}
-                            <div class="card-preview">
-                                <p>{{ card.preview }}</p>
-                                <span class="card-action-btn">Inspect Profile →</span>
+                            <h3>{{ card.title }}</h3>
+                            <p>{{ card.preview }}</p>
+                            <div class="face-footer">
+                                <div class="card-action-default">
+                                    <span>Inspect Profile</span>
+                                    <span class="face-arrow" aria-hidden="true">→</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -139,24 +148,24 @@
                 {% for proj in highlight_projects %}
                 <div class="highlight-card" id="{{ proj.category }}" tabindex="0" role="button" aria-label="View {{ proj.title }} Details" data-category="{{ proj.category }}">
                     {% if proj.image %}
-                    <div class="highlight-card-media media-placeholder"><img{% if proj.image.id %} id="{{ proj.image.id }}"{% endif %} src="{{ proj.image.src }}" alt="{{ proj.image.alt }}" loading="lazy"></div>
+                    <div class="face-media media-placeholder"><img{% if proj.image.id %} id="{{ proj.image.id }}"{% endif %} src="{{ proj.image.src }}" alt="{{ proj.image.alt }}" loading="lazy"></div>
                     {% else %}
-                    <div class="highlight-card-media media-placeholder media-placeholder-empty">
-                        <span class="media-placeholder-initial" aria-hidden="true">{{ proj.title[0] }}</span>
-                        <span class="media-placeholder-label">Preview coming soon</span>
+                    <div class="face-media media-placeholder media-placeholder-empty">
+                        <span class="face-initial" aria-hidden="true">{{ proj.title[0] }}</span>
+                        <span class="face-label">Preview coming soon</span>
                     </div>
                     {% endif %}
-                    <div class="highlight-card-body">
-                        <div class="highlight-card-meta">
+                    <div class="face-body">
+                        <div class="face-meta">
                             <span class="card-pill">{{ proj.pill }}</span>
-                            <span class="highlight-card-index" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
+                            <span class="face-index" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
                         </div>
                         <h3>{{ proj.title }}</h3>
                         <p>{{ proj.desc }}</p>
-                        <div class="highlight-card-footer">
+                        <div class="face-footer">
                             <div class="card-action-default">
                                 <span>{{ proj.cta }}</span>
-                                <span class="highlight-card-arrow" aria-hidden="true">→</span>
+                                <span class="face-arrow" aria-hidden="true">→</span>
                             </div>
                         </div>
                     </div>
@@ -169,22 +178,33 @@
     <div id="tab-archive" class="tab-content">
         <section class="section-container">
             <h2 class="section-header-title">Creative Archive</h2>
-            <p class="section-subtitle">Development scripts, presentation slide decks, and design portfolios.</p>
+            <p class="section-subtitle">Diplomacy, awards, music, slide decks, and design portfolios — records from outside the headline disciplines.</p>
 
             <div class="tiles-grid">
                 {% for item in creative_archive %}
                 <div class="standard-card" id="{{ item.category }}" tabindex="0" role="button" aria-label="View {{ item.title }}" data-category="{{ item.category }}">
-                    <div class="archive-card-copy">
-                        <span class="card-pill">{{ item.pill }}</span>
-                        <h3>{{ item.title }}</h3>
-                        <p class="archive-desc">{{ item.desc }}</p>
-                        <div class="card-action-default">{{ item.cta }} <span>→</span></div>
-                    </div>
                     {% if item.image %}
-                    <div class="media-placeholder"><img src="{{ item.image.src }}" alt="{{ item.image.alt }}" loading="lazy"></div>
+                    <div class="face-media media-placeholder"><img src="{{ item.image.src }}" alt="{{ item.image.alt }}" loading="lazy"></div>
                     {% else %}
-                    <div class="media-placeholder">Photo coming soon</div>
+                    <div class="face-media media-placeholder media-placeholder-empty">
+                        <span class="face-initial" aria-hidden="true">{{ item.title[0] }}</span>
+                        <span class="face-label">Preview coming soon</span>
+                    </div>
                     {% endif %}
+                    <div class="face-body">
+                        <div class="face-meta">
+                            <span class="card-pill">{{ item.pill }}</span>
+                            <span class="face-index" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
+                        </div>
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.desc }}</p>
+                        <div class="face-footer">
+                            <div class="card-action-default">
+                                <span>{{ item.cta }}</span>
+                                <span class="face-arrow" aria-hidden="true">→</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 {% endfor %}
             </div>
